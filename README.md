@@ -35,6 +35,15 @@ uv sync
 uv run pytest
 ```
 
+## 데이터 적재
+
+[IBM Transactions for Anti Money Laundering](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml)에서
+`HI-Small_Trans.csv`를 받아 `AI/data/raw/`에 둔다. 데이터 라이선스는 CDLA-Sharing-1.0이며 저장소에는 데이터를 올리지 않는다.
+
+```bash
+uv run python AI/ingest.py hi_small
+```
+
 ## 문서
 
 - [폴더 안내](FOLDERS.md)
