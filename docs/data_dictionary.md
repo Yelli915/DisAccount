@@ -21,6 +21,7 @@
 
 은행 코드와 계좌번호를 합친 `account_key`(예: `001_ABC123`)로 계좌를 구분한다.
 계좌번호만으로는 은행이 다른 계좌가 겹칠 수 있다.
+은행 코드의 앞자리 0은 원본 그대로 둔다.
 연산에는 `account_key`에 붙인 정수 `account_id`를 쓰며, 모델 특징으로는 쓰지 않는다.
 
 ## transactions
@@ -31,13 +32,14 @@
 | `timestamp` | TIMESTAMP | 거래 시각 |
 | `transaction_date` | DATE | 거래일 |
 | `src_id`, `dst_id` | INTEGER | 송금 계좌, 수신 계좌 |
-| `amount_paid`, `amount_received` | DECIMAL(18, 2) | 지급 금액, 수취 금액 |
+| `amount_paid`, `amount_received` | DECIMAL(24, 6) | 지급 금액, 수취 금액 |
 | `payment_currency`, `receiving_currency` | VARCHAR | 지급 통화, 수취 통화 |
 | `payment_format` | VARCHAR | 결제 방식 |
 
 원본의 세탁 여부는 `transaction_labels(transaction_id, is_laundering)`에만 저장한다.
 특징 코드가 정답을 실수로 읽지 못하게 하기 위해서다.
-금액 자릿수가 `DECIMAL(18, 2)`로 충분한지는 원본을 적재할 때 확인한다.
+소수 6자리보다 정밀한 금액이 원본에 있으면 반올림하지 않고 적재를 중단한다.
+`transaction_id`는 원본 CSV의 행 번호(1부터)다. 원본은 시각 순이 아니므로 시간 순서에는 `timestamp`를 쓴다.
 
 ## ground_truth
 
@@ -70,3 +72,13 @@
 - 중복으로 보이는 거래도 실제 반복 송금일 수 있으므로 일괄 삭제하지 않는다.
 - 통화가 다른 금액은 더하지 않는다. 통화별로 집계하거나 같은 통화 안의 비율을 쓴다.
 - 값이 없는 것과 0은 구분한다. 예를 들어 출금이 없는 계좌의 "입금 후 출금까지 시간"은 0이 아니라 결측이다.
+
+## 저장 위치
+
+| 경로 (`AI/data/` 기준) | 내용 |
+|---|---|
+| `raw/HI-Small_Trans.csv` | 원본 |
+| `processed/hi_small/transactions/transaction_date=*/` | 날짜별 거래 |
+| `processed/hi_small/accounts.parquet` | 계좌 |
+| `processed/hi_small/ingest_report.json` | 적재 검증 결과와 날짜별 건수 |
+| `ground_truth/hi_small/transaction_labels.parquet` | 거래별 세탁 여부. 정답 전용 |
