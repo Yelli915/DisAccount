@@ -39,3 +39,7 @@ uv run pytest
 
 - [폴더 안내](FOLDERS.md)
 - [GitHub 작업 규칙](docs/github_workflow.md)
+- [문제 정의](docs/problem_definition.md)
+- [라벨 정의](docs/label_definition.md)
+- [평가 규약](docs/evaluation_protocol.md)
+- [데이터 사전](docs/data_dictionary.md) · [ERD](docs/erd.md)
