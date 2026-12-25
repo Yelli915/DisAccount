@@ -44,3 +44,4 @@ uv run pytest
 - [평가 규약](docs/evaluation_protocol.md)
 - [데이터 사전](docs/data_dictionary.md) · [ERD](docs/erd.md)
 - [예측·판단 규격](docs/CONTRACTS.md)
+- [소형 거래 예제](AI/tests/fixtures/README.md)
