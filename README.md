@@ -43,3 +43,4 @@ uv run pytest
 - [라벨 정의](docs/label_definition.md)
 - [평가 규약](docs/evaluation_protocol.md)
 - [데이터 사전](docs/data_dictionary.md) · [ERD](docs/erd.md)
+- [예측·판단 규격](docs/CONTRACTS.md)
