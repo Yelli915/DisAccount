@@ -1,0 +1,53 @@
+name: PR rules
+
+# develop으로 가는 PR: 브랜치명, 제목, 연결 이슈를 검사한다.
+# main으로 가는 PR: 이 저장소의 develop에서 온 릴리스만 통과시킨다.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  issues: read
+
+jobs:
+  pr-rules:
+    name: pr-rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_REF: ${{ github.event.pull_request.base.ref }}
+      HEAD_REF: ${{ github.event.pull_request.head.ref }}
+      HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+      PR_TITLE: ${{ github.event.pull_request.title }}
+      PR_BODY: ${{ github.event.pull_request.body }}
+    steps:
+      - name: Check branch, title and linked issue
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+
+          if [ "$BASE_REF" = "main" ]; then
+            [ "$HEAD_REF" = "develop" ] && [ "$HEAD_REPO" = "$GITHUB_REPOSITORY" ] \
+              || fail "main에는 develop에서만 PR을 올릴 수 있습니다. (현재: $HEAD_REPO:$HEAD_REF)"
+            [[ "$PR_TITLE" =~ ^\[Release\]\ v[0-9]+\.[0-9]+\.[0-9]+$ ]] \
+              || fail "릴리스 PR 제목은 '[Release] v0.1.0' 형식입니다."
+            exit 0
+          fi
+
+          BRANCH_RE='^(feat|fix|docs|chore|test|refactor)/([0-9]+)-[a-z0-9]+(-[a-z0-9]+)*$'
+          [[ "$HEAD_REF" =~ $BRANCH_RE ]] \
+            || fail "브랜치명은 'feat/12-asof-query' 형식입니다. (현재: $HEAD_REF)"
+          ISSUE="${BASH_REMATCH[2]}"
+
+          TITLE_RE='^\[(AI|Data|Front|Back|Infra)/(Feat|Fix|Docs|Chore|Test|Refactor)\] .+'
+          [[ "$PR_TITLE" =~ $TITLE_RE ]] \
+            || fail "PR 제목은 '[AI/Feat] 제목' 형식입니다."
+
+          grep -qiE "(^|[^[:alnum:]])closes #$ISSUE([^0-9]|$)" <<<"$PR_BODY" \
+            || fail "본문에 'Closes #$ISSUE'가 필요합니다."
+
+          ISSUE_TITLE=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE" --jq '.title') \
+            || fail "이슈 #$ISSUE 를 찾을 수 없습니다."
+          [ "$PR_TITLE" = "$ISSUE_TITLE" ] \
+            || fail "PR 제목을 이슈 제목과 같게 맞춰주세요. (이슈: $ISSUE_TITLE)"
