@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "신고 전 대포계좌 조기 탐지"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "duckdb>=2.0.1",
+]
 
 [tool.uv]
 package = false
