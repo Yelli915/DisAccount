@@ -1,0 +1,58 @@
+name: 'Feature Report'
+description: '작업 하나를 등록합니다. 완료를 직접 확인할 수 있는 결과 하나를 기준으로 나눕니다.'
+title: '[AI/Feat] 제목'
+labels: [feat]
+body:
+  - type: input
+    id: parent
+    attributes:
+      label: '🎟️ 상위 작업'
+      description: '상위 이슈 번호 (없으면 비워두세요)'
+      placeholder: '#00'
+
+  - type: input
+    id: week
+    attributes:
+      label: '🏃 주차'
+      description: '20주 계획의 주차'
+      placeholder: '1주차'
+    validations:
+      required: true
+
+  - type: input
+    id: branch
+    attributes:
+      label: '🌳 브랜치명'
+      description: '영어로 작성 · 이슈가 만들어지면 번호를 넣습니다 · feat/asof-query → feat/12-asof-query'
+      placeholder: 'feat/asof-query'
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: '✨ 기능 설명'
+      placeholder: '추가하려는 기능을 설명해주세요'
+    validations:
+      required: true
+
+  - type: textarea
+    id: requirements
+    attributes:
+      label: '🧩 상세 요구사항'
+      value: |
+        - [ ] 요구사항 1
+        - [ ] 요구사항 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: '✅ 완료 조건'
+      value: |
+        - [ ] 기능 구현 완료
+        - [ ] 예외 처리
+        - [ ] 테스트 코드 작성
+    validations:
+      required: true

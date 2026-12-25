@@ -1,0 +1,45 @@
+# 원본·가공 데이터와 학습 결과물 (폴더만 추적)
+AI/data/*
+!AI/data/.gitkeep
+AI/artifacts/*
+!AI/artifacts/.gitkeep
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# 모델 파일
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.joblib
+
+# 로컬 판단 DB
+*.sqlite
+*.sqlite3
+*.db
+
+# 실험 기록
+mlruns/
+mlflow.db
+
+# 비밀값
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
