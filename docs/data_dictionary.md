@@ -82,3 +82,5 @@
 | `processed/hi_small/accounts.parquet` | 계좌 |
 | `processed/hi_small/ingest_report.json` | 적재 검증 결과와 날짜별 건수 |
 | `ground_truth/hi_small/transaction_labels.parquet` | 거래별 세탁 여부. 정답 전용 |
+| `processed/hi_small/explore_report.json` | 탐색 집계 결과 |
+| `ground_truth/hi_small/ground_truth.parquet` | 계좌 정답. 정답 전용 |

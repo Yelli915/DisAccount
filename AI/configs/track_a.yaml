@@ -1,0 +1,21 @@
+# 트랙 A (HI-Small) 분할. 근거: AI/reports/track_a/eda_hi_small.md
+dataset: hi_small
+
+# 9월 11일부터는 거래가 거의 없고 대부분 세탁이므로 기준일로 쓰지 않는다.
+last_snapshot_date: 2022-09-10
+
+train:
+  snapshot_dates: [2022-09-02, 2022-09-03, 2022-09-04]
+  label_cutoff_date: 2022-09-06
+
+validation:
+  snapshot_dates: [2022-09-07, 2022-09-08]
+  label_cutoff_date: 2022-09-08
+
+# 평가 정답은 전체 기간으로 만들므로 라벨 마감일이 없다.
+test:
+  snapshot_dates: [2022-09-09, 2022-09-10]
+
+seeds: [42, 123, 2024, 7, 99]
+top_k: [100, 500, 1000]
+sequence_length: 50
