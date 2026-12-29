@@ -66,6 +66,26 @@
 
 참 신고 확률과 기준일 이후의 신고일은 조회 결과에 넣지 않는다.
 
+## account_daily_stats
+
+| 컬럼 | 자료형 | 설명 |
+|---|---|---|
+| `account_id`, `date`, `currency` | INTEGER, DATE, VARCHAR | 기본 키 |
+| `in_count`, `in_amount` | INTEGER, DECIMAL | 입금 건수와 금액. 수취 통화·수취 금액 기준 |
+| `out_count`, `out_amount` | INTEGER, DECIMAL | 출금 건수와 금액. 지급 통화·지급 금액 기준 |
+| `self_count`, `self_amount` | INTEGER, DECIMAL | 자기 거래. 입출금에는 넣지 않으며 지급 통화·지급 금액 기준 |
+
+거래가 없는 날은 행이 없다.
+
+## graph_daily_edges
+
+| 컬럼 | 자료형 | 설명 |
+|---|---|---|
+| `date`, `src_id`, `dst_id`, `currency` | DATE, INTEGER, INTEGER, VARCHAR | 기본 키. 통화는 지급 통화 |
+| `tx_count`, `amount` | INTEGER, DECIMAL | 송금 건수와 지급 금액 |
+
+자기 거래는 넣지 않는다.
+
 ## 값 처리 원칙
 
 - 기본 키와 날짜에는 결측을 허용하지 않는다.
@@ -80,6 +100,9 @@
 | `raw/HI-Small_Trans.csv` | 원본 |
 | `processed/hi_small/transactions/transaction_date=*/` | 날짜별 거래 |
 | `processed/hi_small/accounts.parquet` | 계좌 |
+| `processed/hi_small/account_daily_stats/date=*/` | 계좌별 일일 집계 |
+| `processed/hi_small/graph_daily_edges/date=*/` | 일별 거래 관계 |
+| `processed/hi_small/daily_report.json` | 집계 대조 결과 |
 | `processed/hi_small/ingest_report.json` | 적재 검증 결과와 날짜별 건수 |
 | `ground_truth/hi_small/transaction_labels.parquet` | 거래별 세탁 여부. 정답 전용 |
 | `processed/hi_small/explore_report.json` | 탐색 집계 결과 |

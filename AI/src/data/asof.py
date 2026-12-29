@@ -72,3 +72,33 @@ def get_candidates_as_of(
     reports = get_reports_as_of(con, as_of, scenario=scenario, seed=seed)
     reported = {row[0] for row in reports.fetchall()}
     return sorted(observed - reported)
+
+
+def get_daily_stats_as_of(
+    con: duckdb.DuckDBPyConnection, as_of: date, *, days: int | None = None
+) -> duckdb.DuckDBPyRelation:
+    """기준일까지의 계좌별 일일 집계를 돌려준다.
+
+    days를 주면 기준일을 포함한 최근 days일만 읽는다.
+    """
+    return _daily_as_of(con, "account_daily_stats", as_of, days)
+
+
+def get_daily_edges_as_of(
+    con: duckdb.DuckDBPyConnection, as_of: date, *, days: int | None = None
+) -> duckdb.DuckDBPyRelation:
+    """기준일까지의 일별 거래 관계를 돌려준다. days의 뜻은 get_daily_stats_as_of와 같다."""
+    return _daily_as_of(con, "graph_daily_edges", as_of, days)
+
+
+def _daily_as_of(
+    con: duckdb.DuckDBPyConnection, table: str, as_of: date, days: int | None
+) -> duckdb.DuckDBPyRelation:
+    _check_date(as_of)
+    if days is not None and days < 1:
+        raise ValueError("days는 1 이상이어야 합니다.")
+    start = date.min if days is None else as_of - timedelta(days=days - 1)
+    return con.sql(
+        f"SELECT * FROM {table} WHERE date BETWEEN $start AND $as_of",
+        params={"start": start, "as_of": as_of},
+    )
