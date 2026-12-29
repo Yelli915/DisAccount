@@ -43,6 +43,7 @@ uv run pytest
 ```bash
 uv run python AI/ingest.py hi_small    # 원본 적재와 대조
 uv run python AI/explore.py hi_small   # 계좌 정답 생성과 탐색
+uv run python AI/aggregate.py hi_small # 일별 계좌·거래 관계 집계
 ```
 
 ## 문서
