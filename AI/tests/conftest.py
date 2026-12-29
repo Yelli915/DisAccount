@@ -27,9 +27,9 @@ def con():
             timestamp TIMESTAMP NOT NULL,
             src_id INTEGER NOT NULL,
             dst_id INTEGER NOT NULL,
-            amount_paid DECIMAL(18, 2) NOT NULL,
+            amount_paid DECIMAL(24, 6) NOT NULL,
             payment_currency VARCHAR NOT NULL,
-            amount_received DECIMAL(18, 2) NOT NULL,
+            amount_received DECIMAL(24, 6) NOT NULL,
             receiving_currency VARCHAR NOT NULL,
             payment_format VARCHAR NOT NULL
         );
