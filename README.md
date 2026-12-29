@@ -41,7 +41,8 @@ uv run pytest
 `HI-Small_Trans.csv`를 받아 `AI/data/raw/`에 둔다. 데이터 라이선스는 CDLA-Sharing-1.0이며 저장소에는 데이터를 올리지 않는다.
 
 ```bash
-uv run python AI/ingest.py hi_small
+uv run python AI/ingest.py hi_small    # 원본 적재와 대조
+uv run python AI/explore.py hi_small   # 계좌 정답 생성과 탐색
 ```
 
 ## 문서
